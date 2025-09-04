@@ -1,0 +1,24 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav-container mat-sidenav {
+  width: 250px;
+}
+
+.sidenav-container mat-toolbar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sidenav-container main {
+  padding: 20px;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.mat-nav-list a.active {
+    background: rgba(0,0,0,.1);
+}

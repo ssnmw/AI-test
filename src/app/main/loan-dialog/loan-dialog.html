@@ -1,0 +1,31 @@
+<h1 mat-dialog-title>{{ data.loanId ? 'Edit Loan' : 'Add Loan' }}</h1>
+<div mat-dialog-content [formGroup]="form">
+  <mat-form-field>
+    <mat-label>Client Name</mat-label>
+    <mat-select formControlName="clientName">
+      <mat-option *ngFor="let client of clients" [value]="client.name">
+        {{ client.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Loan Amount</mat-label>
+    <input matInput formControlName="loanAmount" type="number">
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Interest Rate</mat-label>
+    <input matInput formControlName="interestRate" type="number">
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Term</mat-label>
+    <input matInput formControlName="term" type="number">
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Status</mat-label>
+    <input matInput formControlName="status">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancel</button>
+  <button mat-button [mat-dialog-close]="form.value" [disabled]="!form.valid">Save</button>
+</div>
